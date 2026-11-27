@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
 import type { HTMLAttributes } from 'vue';
 import { cn } from '@/lib/utils';
 
@@ -8,14 +9,11 @@ const props = defineProps<{
 </script>
 
 <template>
-    <a
+    <Link
         data-slot="breadcrumb-page"
-        role="link"
-        aria-disabled="true"
-        aria-current="page"
         :class="cn('breadcrumb-link', 'active', props.class)"
         href="#"
     >
         <slot />
-    </a>
+    </Link>
 </template>
