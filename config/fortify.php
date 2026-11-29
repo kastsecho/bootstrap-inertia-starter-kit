@@ -174,6 +174,7 @@ return [
         Features::emailVerification(),
         Features::updateProfileInformation(),
         Features::updatePasswords(),
+        /* @chisel-2fa */
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
