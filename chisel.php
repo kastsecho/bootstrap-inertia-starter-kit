@@ -261,6 +261,7 @@ return Chisel::script(__DIR__)
         'password-confirmation',
         then: function (Chisel $c) {
             $c->files(
+                'app/Http/Controllers/Settings/SecurityController.php',
                 'app/Providers/FortifyServiceProvider.php',
                 'routes/settings.php',
                 'tests/Feature/Settings/SecurityTest.php',
@@ -271,6 +272,7 @@ return Chisel::script(__DIR__)
                 ->replace("'confirmPassword' => true,", "'confirmPassword' => false,");
 
             $c->files(
+                'app/Http/Controllers/Settings/SecurityController.php',
                 'app/Providers/FortifyServiceProvider.php',
                 'routes/settings.php',
                 'tests/Feature/Settings/SecurityTest.php',
