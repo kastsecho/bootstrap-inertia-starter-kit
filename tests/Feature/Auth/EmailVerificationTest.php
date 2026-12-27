@@ -113,6 +113,7 @@ class EmailVerificationTest extends TestCase
     public function verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
     {
         $user = User::factory()->create();
+        $team = $user->personalTeam();
 
         Event::fake();
 
@@ -121,7 +122,7 @@ class EmailVerificationTest extends TestCase
             ->get(route('verification.notice'));
 
         Event::assertNotDispatched(Verified::class);
-        $response->assertRedirect('/dashboard');
+        $response->assertRedirect("/{$team->slug}/dashboard");
     }
 
     #[Test]

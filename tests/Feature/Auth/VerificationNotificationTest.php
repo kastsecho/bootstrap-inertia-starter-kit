@@ -39,12 +39,13 @@ class VerificationNotificationTest extends TestCase
         Notification::fake();
 
         $user = User::factory()->create();
+        $team = $user->personalTeam();
 
         $response = $this
             ->actingAs($user)
             ->post(route('verification.send'));
 
         Notification::assertNothingSent();
-        $response->assertRedirect('/dashboard');
+        $response->assertRedirect("/{$team->slug}/dashboard");
     }
 }
